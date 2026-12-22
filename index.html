@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Vault - Game Diary</title>
+<style>
+:root{
+  --pink:#e99abb;
+  --light:#fff3f8;
+  --border:#f1d5e2;
+  --text:#63475a;
+  --blue:#dcecf7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#fffafd;color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  background:linear-gradient(120deg,#ffe1ee,#f7c8dd);
+  padding:22px max(18px,calc((100% - 1100px)/2));
+  display:flex;align-items:center;justify-content:space-between;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;font-size:12px}
+main{max-width:1100px;margin:auto;padding:20px}
+button,input,select{
+  font:inherit;border:1px solid var(--border);
+  border-radius:12px;padding:11px;background:white;color:var(--text);
+}
+button{cursor:pointer}
+button.primary{background:var(--pink);color:white;border:0}
+button.active{background:var(--pink);color:white}
+nav{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:12px 0;margin-bottom:15px;
+}
+nav button{white-space:nowrap}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:20px;padding:17px;margin-bottom:16px;
+  box-shadow:0 5px 18px #e9b8d322;
+}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:15px}
+.muted{color:#ad8b9e;font-size:12px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.stat{
+  background:var(--light);padding:13px;border-radius:14px;
+}
+.stat b{display:block;font-size:23px;color:#d77fa8}
+.toolbar{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:8px;margin-bottom:12px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:12px;
+}
+.item{
+  border:1px solid var(--border);border-radius:15px;
+  padding:9px;background:#fffafd;min-width:0;
+}
+.item img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;
+  border-radius:11px;background:var(--light);
+}
+.item .placeholder{
+  aspect-ratio:1/1;border-radius:11px;background:var(--light);
+  display:grid;place-items:center;font-size:35px;
+}
+.item strong{display:block;margin:8px 0 4px;font-size:13px}
+.item small{font-size:11px;color:#ad8b9e}
+.item button{width:100%;margin-top:8px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.formgrid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.formgrid input,.formgrid select{width:100%;min-width:0}
+.full{grid-column:1/-1}
+.hidden{display:none!important}
+.suit{
+  padding:13px;border-radius:14px;background:var(--light);
+  margin:8px 0;display:flex;justify-content:space-between;
+  align-items:center;gap:8px;
+}
+.checkrow{
+  background:#f0f6fb;border:1px solid #c8dce9;
+  border-radius:12px;padding:9px;margin:7px 0;
+  display:flex;align-items:center;gap:10px;
+}
+.checkrow img{width:45px;height:45px;object-fit:cover;border-radius:9px}
+.checkrow input{width:20px;height:20px}
+.empty{text-align:center;padding:30px 10px;color:#b18da1}
+footer{text-align:center;padding:25px;color:#b18da1;font-size:12px}
+@media(max-width:600px){
+  main{padding:13px}
+  header{padding:20px}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar input{grid-column:1/-1}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat{padding:10px 7px}
+  .stat b{font-size:19px}
+  .formgrid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>♡ Pink Vault</h1>
+    <p>Your little gaming diary</p>
+  </div>
+  <span>🎀</span>
+</header>
+
+<main>
+  <nav>
+    <button class="active" onclick="page('home',this)">Trang chủ</button>
+    <button onclick="page('vault',this)">Kho đồ</button>
+    <button onclick="page('wardrobe',this)">Tủ đồ</button>
+    <button onclick="page('suits',this)">Tìm theo bộ</button>
+    <button onclick="page('outfits',this)">Phối đồ</button>
+  </nav>
+
+  <section id="home">
+    <div class="panel">
+      <h2>Chào mừng đến với Game Diary ♡</h2>
+      <p class="muted">Góc lưu giữ bộ sưu tập game của bạn.</p>
+      <div class="stats">
+        <div class="stat"><b id="homeTotal">0</b><small>Items</small></div>
+        <div class="stat"><b id="homeOwned">0</b><small>Đã sở hữu</small></div>
+        <div class="stat"><b id="homeSuits">0</b><small>Bộ đồ</small></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🎮 Các trò chơi</h2>
+      <div class="suit">
+        <div><b>🔥 Free Fire</b><p class="muted">Kho đồ và phối trang phục</p></div>
+        <button class="primary" onclick="page('vault')">Xem thêm →</button>
+      </div>
+      <div class="suit"><b>⚔️ Liên Quân</b><span class="muted">Sắp ra mắt</span></div>
+      <div class="suit"><b>🏎️ ZingSpeed</b><span class="muted">Sắp ra mắt</span></div>
+    </div>
+  </section>
+
+  <section id="vault" class="hidden">
+    <div class="panel">
+      <h2>♡ Kho đồ Free Fire</h2>
+      <p class="muted">Thêm các món đồ vào kho để quản lý bộ sưu tập.</p>
+      <div class="formgrid">
+        <input id="newName" placeholder="Tên món đồ">
+        <select id="newCategory">
+          <option>Tóc</option><option>Áo</option><option>Quần</option>
+          <option>Giày</option><option>Trang điểm</option>
+          <option>Bộ</option><option>Khác</option>
+        </select>
+        <input id="newSuit" placeholder="Tên bộ (nếu có)">
+        <input id="newImage" placeholder="Link ảnh (không bắt buộc)">
+        <input id="newNote" class="full" placeholder="Ghi chú">
+        <button class="primary full" onclick="addItem()">＋ Thêm món đồ</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <input id="search" placeholder="Tìm tên món..." oninput="renderItems()">
+        <select id="categoryFilter" onchange="renderItems()">
+          <option value="">Mọi loại đồ</option>
+          <option>Tóc</option><option>Áo</option><option>Quần</option>
+          <option>Giày</option><option>Trang điểm</option><option>Bộ</option><option>Khác</option>
+        </select>
+        <select id="sort" onchange="renderItems()">
+          <option value="az">Tên A → Z</option>
+          <option value="za">Tên Z → A</option>
+        </select>
+      </div>
+      <p class="muted" id="resultCount">0 món</p>
+      <div id="itemGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="wardrobe" class="hidden">
+    <div class="panel">
+      <h2>♡ Tủ đồ của bé</h2>
+      <p class="muted">Đánh dấu món đồ đã sở hữu trong kho.</p>
+      <div class="stats">
+        <div class="stat"><b id="totalCount">0</b><small>Tổng món</small></div>
+        <div class="stat"><b id="ownedCount">0</b><small>Đã có</small></div>
+        <div class="stat"><b id="missingCount">0</b><small>Chưa có</small></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Danh mục</h2>
+      <div id="categoryStats"></div>
+    </div>
+    <div class="panel">
+      <h2>Danh sách đồ</h2>
+      <div id="wardrobeList"></div>
+    </div>
+  </section>
+
+  <section id="suits" class="hidden">
+    <div class="panel">
+      <h2>♡ Tìm theo bộ</h2>
+      <input id="suitSearch" style="width:100%" placeholder="Tìm tên bộ..." oninput="renderSuits()">
+      <div id="suitList"></div>
+    </div>
+    <div id="suitDetail" class="panel hidden"></div>
+  </section>
+
+  <section id="outfits" class="hidden">
+    <div class="panel">
+      <h2>♡ Phối đồ</h2>
+      <p class="muted">Chọn những món đồ muốn kết hợp rồi lưu thành outfit.</p>
+      <input id="outfitName" style="width:100%" placeholder="Tên bộ phối đồ">
+      <div id="outfitChoices"></div>
+      <button class="primary" style="width:100%" onclick="saveOutfit()">♡ Lưu outfit</button>
+    </div>
+    <div class="panel">
+      <h2>Outfit đã lưu</h2>
+      <div id="savedOutfits"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Pink Vault ♡ Made for your gaming memories</footer>
+
+<script>
+let items=JSON.parse(localStorage.getItem("pvItems")||"[]");
+let outfits=JSON.parse(localStorage.getItem("pvOutfits")||"[]");
+
+function persist(){
+  localStorage.setItem("pvItems",JSON.stringify(items));
+  localStorage.setItem("pvOutfits",JSON.stringify(outfits));
+}
+function page(id,btn){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  refresh();
+}
+function safe(s){
+  return String(s||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function addItem(){
+  const name=document.getElementById("newName").value.trim();
+  if(!name){alert("Bé nhập tên món đồ trước nha!");return;}
+  items.push({
+    id:Date.now()+Math.random(),
+    name,
+    category:document.getElementById("newCategory").value,
+    suit:document.getElementById("newSuit").value.trim(),
+    image:document.getElementById("newImage").value.trim(),
+    note:document.getElementById("newNote").value.trim(),
+    owned:false
+  });
+  ["newName","newSuit","newImage","newNote"].forEach(id=>document.getElementById(id).value="");
+  persist();refresh();
+}
+function toggleOwned(id){
+  const item=items.find(x=>x.id===id);
+  if(item)item.owned=!item.owned;
+  persist();refresh();
+}
+function removeItem(id){
+  if(!confirm("Xóa món đồ này khỏi kho?"))return;
+  items=items.filter(x=>x.id!==id);
+  outfits=outfits.map(o=>({...o,ids:o.ids.filter(i=>i!==id)}));
+  persist();refresh();
+}
+function card(item){
+  return `<div class="item">
+    ${item.image?`<img src="${safe(item.image)}" onerror="this.outerHTML='<div class=placeholder>🎀</div>'">`:`<div class="placeholder">🎀</div>`}
+    <strong>${safe(item.name)}</strong>
+    <small>${safe(item.category)}${item.suit?" · "+safe(item.suit):""}</small>
+    <button onclick="toggleOwned(${item.id})">${item.owned?"✓ Đã có trong tủ":"＋ Add to wardrobe"}</button>
+    <button onclick="removeItem(${item.id})">Xóa món</button>
+  </div>`;
+}
+function renderItems(){
+  let q=document.getElementById("search").value.toLowerCase();
+  let cat=document.getElementById("categoryFilter").value;
+  let sort=document.getElementById("sort").value;
+  let data=items.filter(x=>x.name.toLowerCase().includes(q)&&(!cat||x.category===cat));
+  data.sort((a,b)=>sort==="az"?a.name.localeCompare(b.name):b.name.localeCompare(a.name));
+  document.getElementById("resultCount").textContent=data.length+" món";
+  document.getElementById("itemGrid").innerHTML=data.length?data.map(card).join(""):'<div class="empty">Chưa tìm thấy món đồ ♡</div>';
+}
+function renderWardrobe(){
+  let owned=items.filter(x=>x.owned);
+  document.getElementById("totalCount").textContent=items.length;
+  document.getElementById("ownedCount").textContent=owned.length;
+  document.getElementById("missingCount").textContent=items.length-owned.length;
+  let cats=["Tóc","Áo","Quần","Giày","Trang điểm","Bộ","Khác"];
+  document.getElementById("categoryStats").innerHTML=cats.map(c=>{
+    let all=items.filter(x=>x.category===c);
+    let have=all.filter(x=>x.owned).length;
+    return `<div class="suit"><b>${c}</b><span>${have}/${all.length}</span></div>`;
+  }).join("");
+  document.getElementById("wardrobeList").innerHTML=owned.length?owned.map(x=>`
+    <div class="checkrow">
+      ${x.image?`<img src="${safe(x.image)}">`:"🎀"}
+      <div style="flex:1"><b>${safe(x.name)}</b><br><small>${safe(x.category)}</small></div>
+      <button onclick="toggleOwned(${x.id})">✓</button>
+    </div>`).join(""):'<div class="empty">Tủ đồ đang trống ♡</div>';
+}
+function renderSuits(){
+  let q=document.getElementById("suitSearch").value.toLowerCase();
+  let names=[...new Set(items.filter(x=>x.suit).map(x=>x.suit))].filter(x=>x.toLowerCase().includes(q));
+  document.getElementById("suitList").innerHTML=names.length?names.map(n=>{
+    let group=items.filter(x=>x.suit===n);
+    let have=group.filter(x=>x.owned).length;
+    return `<div class="suit"><div><b>${safe(n)}</b><br><small>${have}/${group.length} món sở hữu</small></div><button onclick="showSuit('${safe(n).replace(/'/g,"\\'")}')">Xem bộ →</button></div>`;
+  }).join(""):'<div class="empty">Chưa có bộ đồ nào. Hãy thêm món và điền tên bộ nhé ♡</div>';
+}
+function showSuit(name){
+  let group=items.filter(x=>x.suit===name);
+  let have=group.filter(x=>x.owned).length;
+  let detail=document.getElementById("suitDetail");
+  detail.classList.remove("hidden");
+  detail.innerHTML=`<h2>${safe(name)}</h2><p>${have}/${group.length} món đã sở hữu</p><div class="grid">${group.map(card).join("")}</div>`;
+}
+function renderOutfits(){
+  document.getElementById("outfitChoices").innerHTML=items.length?items.map(x=>`
+    <label class="checkrow">
+      <input type="checkbox" value="${x.id}">
+      ${x.image?`<img src="${safe(x.image)}">`:"🎀"}
+      <span>${safe(x.name)} <small>· ${safe(x.category)}</small></span>
+    </label>`).join(""):'<div class="empty">Thêm món vào kho trước nha ♡</div>';
+  document.getElementById("savedOutfits").innerHTML=outfits.length?outfits.map((o,i)=>`
+    <div class="suit"><div><b>${safe(o.name)}</b><br><small>${o.ids.length} món</small></div><button onclick="deleteOutfit(${i})">Xóa</button></div>
+    <div class="grid">${o.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).map(card).join("")}</div>
+  `).join(""):'<div class="empty">Chưa có outfit nào ♡</div>';
+}
+function saveOutfit(){
+  let name=document.getElementById("outfitName").value.trim();
+  let ids=[...document.querySelectorAll("#outfitChoices input:checked")].map(x=>Number(x.value));
+  if(!name){alert("Đặt tên outfit trước nha!");return;}
+  if(!ids.length){alert("Chọn ít nhất một món đồ nhé!");return;}
+  outfits.push({name,ids});
+  document.getElementById("outfitName").value="";
+  persist();renderOutfits();
+}
+function deleteOutfit(i){
+  outfits.splice(i,1);persist();renderOutfits();
+}
+function refresh(){
+  document.getElementById("homeTotal").textContent=items.length;
+  document.getElementById("homeOwned").textContent=items.filter(x=>x.owned).length;
+  document.getElementById("homeSuits").textContent=new Set(items.filter(x=>x.suit).map(x=>x.suit)).size;
+  renderItems();renderWardrobe();renderSuits();renderOutfits();
+}
+refresh();
+</script>
+</body>
+</html>
