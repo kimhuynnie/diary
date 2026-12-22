@@ -278,14 +278,35 @@ function removeItem(id){
   outfits=outfits.map(o=>({...o,ids:o.ids.filter(i=>i!==id)}));
   persist();refresh();
 }
+
 function card(item){
-  return `<div class="item">
-    ${item.image?`<img src="${safe(item.image)}" onerror="this.outerHTML='<div class=placeholder>🎀</div>'">`:`<div class="placeholder">🎀</div>`}
-    <strong>${safe(item.name)}</strong>
-    <small>${safe(item.category)}${item.suit?" · "+safe(item.suit):""}</small>
-    <button onclick="toggleOwned(${item.id})">${item.owned?"✓ Đã có trong tủ":"＋ Add to wardrobe"}</button>
-    <button onclick="removeItem(${item.id})">Xóa món</button>
-  </div>`;
+  return `
+    <div class="item">
+      <div class="item-image">
+        ${item.image
+          ? `<img src="${safe(item.image)}" onerror="this.outerHTML='<div class=placeholder>🎀</div>'">`
+          : `<div class="placeholder">🎀</div>`
+        }
+        <span class="owned-tag ${item.owned ? "is-owned" : ""}">
+          ${item.owned ? "♥ Đã sở hữu" : "Chưa có"}
+        </span>
+      </div>
+
+      <div class="item-info">
+        <strong>${safe(item.name)}</strong>
+        <small>${safe(item.category)}${item.suit ? " · "+safe(item.suit) : ""}</small>
+      </div>
+
+      <div class="item-actions">
+        <button onclick="toggleOwned(${item.id})">
+          ${item.owned ? "✓ Đã có" : "＋ Thêm vào tủ"}
+        </button>
+        <button class="delete-btn" onclick="removeItem(${item.id})">
+          Xóa
+        </button>
+      </div>
+    </div>
+  `;
 }
 function renderItems(){
   let q=document.getElementById("search").value.toLowerCase();
